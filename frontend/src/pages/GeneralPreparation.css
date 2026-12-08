@@ -1,0 +1,132 @@
+
+.dashboard {
+  min-height: 100vh;
+  background: #f5f7ff;
+  color: #172554;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-header h2 {
+  color: #4f46e5;
+  font-size: 27px;
+}
+
+.dashboard-header span {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.dashboard-welcome {
+  text-align: center;
+  padding: 65px 20px 45px;
+}
+
+.dashboard-tag {
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.dashboard-welcome h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.dashboard-welcome p:last-child {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.subject-section {
+  padding: 20px 8% 70px;
+}
+
+.subject-section > h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.subject-section > p {
+  color: #64748b;
+  margin-bottom: 30px;
+}
+
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.subject-card {
+  background: white;
+  padding: 28px;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.06);
+  transition: 0.3s;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12);
+}
+
+.subject-icon {
+  font-size: 35px;
+  margin-bottom: 18px;
+}
+
+.subject-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.subject-card p {
+  color: #64748b;
+  line-height: 1.6;
+  min-height: 75px;
+  margin-bottom: 20px;
+}
+
+.subject-card button {
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.subject-card button:hover {
+  background: #3730a3;
+}
+
+@media (max-width: 850px) {
+  .subject-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .subject-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 28px;
+  }
+
+  .dashboard-header {
+    padding: 18px 5%;
+  }
+}
