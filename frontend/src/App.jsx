@@ -16,6 +16,9 @@ import './App.css'
 import GeneralPreparation from './pages/GeneralPreparation'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import DailyTest from './pages/DailyTest'
+import WeeklyMockTest from './pages/WeeklyMockTest'
+
 import Aptitude from './pages/Aptitude'
 import LogicalReasoning from './pages/LogicalReasoning'
 import LogicalReasoningLesson from './pages/LogicalReasoningLesson'
@@ -97,6 +100,7 @@ function Home() {
     'Logical Reasoning',
     'Verbal Ability',
     'C Programming',
+    'Coding',
     'Technical Subjects'
   ]
 
@@ -232,7 +236,6 @@ function Home() {
 
     const uid = authUser.uid
 
-    // Progress storage keys
     const aptitudeKey =
       `n2k_${uid}_Nool to Knowledge-aptitude-progress`
 
@@ -248,7 +251,6 @@ function Home() {
     const cAssessmentKey =
       `n2k_${uid}_nool to knowledge-c-basic-assessment-passed`
 
-    // Aptitude topics
     const aptitudePaths = [
       '/aptitude/number-system',
       '/aptitude/simplification',
@@ -264,7 +266,6 @@ function Home() {
       '/aptitude/permutations-combinations'
     ]
 
-    // Logical Reasoning topics
     const logicalPaths = [
       '/logical-reasoning/number-series',
       '/logical-reasoning/alphabet-series',
@@ -280,7 +281,6 @@ function Home() {
       '/logical-reasoning/puzzles'
     ]
 
-    // Verbal Ability topics
     const verbalPaths = [
       '/verbal-ability/vocabulary',
       '/verbal-ability/synonyms',
@@ -296,7 +296,6 @@ function Home() {
       '/verbal-ability/direct-indirect-speech'
     ]
 
-    // C Programming Basic topics
     const cBasicPaths = [
       '/c-programming/basic/introduction',
       '/c-programming/basic/program-structure',
@@ -310,7 +309,6 @@ function Home() {
       '/c-programming/basic/loops'
     ]
 
-    // Calculate topic progress
     const calculateProgress = (savedProgress, paths) => {
       const exploredTopics = paths.filter((path) => {
         const topicProgress = savedProgress[path]
@@ -363,10 +361,11 @@ function Home() {
         cBasicPaths
       )
 
-      // Assessment status: check user-specific key and legacy key
       const assessmentPassed =
         localStorage.getItem(cAssessmentKey) === 'true' ||
-        localStorage.getItem('nool to knowledge-c-basic-assessment-passed') === 'true'
+        localStorage.getItem(
+          'nool to knowledge-c-basic-assessment-passed'
+        ) === 'true'
 
       setSubjectProgress({
         Aptitude: aptitudeProgress,
@@ -382,7 +381,6 @@ function Home() {
 
     loadSubjectProgress()
 
-    // Refresh when returning to the Dashboard
     window.addEventListener('focus', loadSubjectProgress)
 
     return () => {
@@ -410,6 +408,13 @@ function Home() {
     } else {
       navigate('/general')
     }
+  }
+
+  // Open Daily Test for the selected subject
+  const handleStartDailyTest = () => {
+    navigate(
+      `/daily-test?subject=${encodeURIComponent(selectedTopic)}`
+    )
   }
 
   const maxActivity = Math.max(
@@ -448,9 +453,52 @@ function Home() {
             <span>▦</span> Dashboard
           </a>
 
-          <a href="#courses" className="sidebar-link">
-            <span>▣</span> Courses
-          </a>
+          <button
+            type="button"
+            className={`sidebar-link sidebar-explore-toggle ${
+              exploreOpen ? 'active' : ''
+            }`}
+            onClick={() => setExploreOpen((open) => !open)}
+            aria-expanded={exploreOpen}
+            aria-controls="sidebar-explore-submenu"
+          >
+            <span className="sidebar-icon">▣</span>
+            <span className="sidebar-link-label">Explore Courses</span>
+            <span className="sidebar-chevron" aria-hidden="true">
+              {exploreOpen ? '⌃' : '⌄'}
+            </span>
+          </button>
+
+          {exploreOpen && (
+            <div
+              className="sidebar-submenu"
+              id="sidebar-explore-submenu"
+            >
+              <button
+                type="button"
+                className="sidebar-sub-link"
+                onClick={() => {
+                  setExploreOpen(false)
+                  navigate('/general')
+                }}
+              >
+                <span>📘</span>
+                <span>General Preparation</span>
+              </button>
+
+              <button
+                type="button"
+                className="sidebar-sub-link"
+                onClick={() => {
+                  setExploreOpen(false)
+                  setCompanyOpen(true)
+                }}
+              >
+                <span>🏢</span>
+                <span>Company-Based Preparation</span>
+              </button>
+            </div>
+          )}
 
           <a href="#daily-tests" className="sidebar-link">
             <span>◷</span> Daily Tests
@@ -579,49 +627,6 @@ function Home() {
                 Ready to learn something new today?
                 Let's make your placement preparation count.
               </p>
-
-              <div className="explore-wrapper">
-
-                <button
-                  className="explore-courses-btn"
-                  onClick={() => setExploreOpen(!exploreOpen)}
-                >
-                  Explore Courses <span>→</span>
-                </button>
-
-                {exploreOpen && (
-                  <div className="explore-menu">
-
-                    <button
-                      onClick={() => {
-                        setExploreOpen(false)
-                        navigate('/general')
-                      }}
-                    >
-                      <span>📘</span>
-                      <div>
-                        <strong>General Preparation</strong>
-                        <small>Aptitude, reasoning, verbal and more</small>
-                      </div>
-                    </button>
-
-                    <button
-                      onClick={() => {
-                        setExploreOpen(false)
-                        setCompanyOpen(true)
-                      }}
-                    >
-                      <span>🏢</span>
-                      <div>
-                        <strong>Company-Based Preparation</strong>
-                        <small>Prepare for a specific company</small>
-                      </div>
-                    </button>
-
-                  </div>
-                )}
-
-              </div>
             </div>
 
             <div className="welcome-decorations" aria-hidden="true">
@@ -648,51 +653,66 @@ function Home() {
             </div>
 
             <div className="course-carousel">
+              {courses.every(
+                (course) =>
+                  (subjectProgress[course.title]?.exploredTopics || 0) === 0
+              ) && (
+                <div className="no-ongoing-courses">
+                  <h3>No ongoing classes yet!</h3>
+                  <p>
+                    Explore Courses and start learning to see your courses here.
+                  </p>
+                </div>
+              )}
 
-              {courses.map((course) => (
-                <article
-                  className={`course-card ${course.className}`}
-                  key={course.title}
-                >
-                  <div className="course-icon">{course.icon}</div>
-
-                  <span className="course-category">
-                    {course.category}
-                  </span>
-
-                  <h3>{course.title}</h3>
-
-                  <p>{course.description}</p>
-
-                  <div className="course-progress">
-                    <div>
-                      <span>Explore subject</span>
-                      <span>→</span>
-                    </div>
-
-                    <div className="progress-track">
-                      <div
-                        style={{
-                          width: `${subjectProgress[course.title]?.percentage || 0}%`
-                        }}
-                      ></div>
-                    </div>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      if (course.path) {
-                        navigate(course.path)
-                      } else {
-                        alert(`${course.title} will be available soon.`)
-                      }
-                    }}
+              {courses
+                .filter(
+                  (course) =>
+                    (subjectProgress[course.title]?.exploredTopics || 0) > 0
+                )
+                .map((course) => (
+                  <article
+                    className={`course-card ${course.className}`}
+                    key={course.title}
                   >
-                    {course.path ? 'Open Course →' : 'Coming Soon'}
-                  </button>
-                </article>
-              ))}
+                    <div className="course-icon">{course.icon}</div>
 
+                    <span className="course-category">
+                      {course.category}
+                    </span>
+
+                    <h3>{course.title}</h3>
+
+                    <p>{course.description}</p>
+
+                    <div className="course-progress">
+                      <div>
+                        <span>Explore subject</span>
+                        <span>→</span>
+                      </div>
+
+                      <div className="progress-track">
+                        <div
+                          style={{
+                            width: `${subjectProgress[course.title]?.percentage || 0}%`
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => {
+                        if (course.path) {
+                          navigate(course.path)
+                        } else {
+                          alert(`${course.title} will be available soon.`)
+                        }
+                      }}
+                    >
+                      {course.path ? 'Open Course →' : 'Coming Soon'}
+                    </button>
+                  </article>
+                ))}
             </div>
           </section>
 
@@ -728,11 +748,7 @@ function Home() {
                   ))}
                 </select>
 
-                <button
-                  onClick={() => alert(
-                    `${selectedTopic} daily test will be available soon.`
-                  )}
-                >
+                <button onClick={handleStartDailyTest}>
                   Start Daily Test →
                 </button>
               </article>
@@ -753,9 +769,7 @@ function Home() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => alert('Weekly Mock Test will be available soon.')}
-                >
+                <button onClick={() => navigate('/weekly-mock-test')}>
                   View Mock Test →
                 </button>
               </article>
@@ -1012,6 +1026,26 @@ function App() {
 
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+
+        {/* DAILY TEST */}
+        <Route
+          path="/daily-test"
+          element={
+            <ProtectedRoute>
+              <DailyTest />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* WEEKLY MOCK TEST */}
+        <Route
+          path="/weekly-mock-test"
+          element={
+            <ProtectedRoute>
+              <WeeklyMockTest />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/general"

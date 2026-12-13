@@ -1348,3 +1348,150 @@ body {
     left: calc(100% + 50px);
   }
 }
+/* =====================================
+   SIDEBAR EXPLORE COURSES
+===================================== */
+/* =====================================
+   SIDEBAR EXPLORE COURSES
+===================================== */
+
+.sidebar-explore-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sidebar-explore-toggle:hover,
+.sidebar-explore-toggle.active {
+  background: #f1eaff;
+  color: #7138c8;
+}
+
+.sidebar-link-label {
+  flex: 1;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.sidebar-chevron {
+  margin-left: auto;
+  font-size: 15px;
+  transition: transform 0.2s ease;
+}
+
+/* Submenu */
+
+.sidebar-submenu {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 5px 0 12px 18px;
+  padding-left: 12px;
+  border-left: 2px solid #e5d5ff;
+  animation: sidebarMenuOpen 0.2s ease;
+}
+
+.sidebar-sub-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #555064;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebar-sub-link:hover {
+  background: #f3edff;
+  color: #7138c8;
+}
+
+.sidebar-sub-link span:first-child {
+  font-size: 15px;
+}
+
+/* Animation */
+
+@keyframes sidebarMenuOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+
+
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 800px) {
+  .dashboard-brand > div:last-child,
+  .sidebar-label,
+  .sidebar-settings {
+    display: block;
+  }
+
+  .dashboard-sidebar .sidebar-link:not(.active) {
+    display: flex;
+  }
+
+  .sidebar-menu {
+    align-items: stretch;
+  }
+
+  .sidebar-link {
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+
+  .sidebar-submenu {
+    display: flex;
+  }
+}
+/* =====================================
+   NO ONGOING CLASSES MESSAGE
+===================================== */
+
+.no-ongoing-courses {
+  width: 100%;
+  padding: 28px 24px;
+  border: 1px dashed #d8c5f5;
+  border-radius: 14px;
+  background: #fbf8ff;
+  text-align: center;
+}
+
+.no-ongoing-courses h3 {
+  margin: 0 0 8px;
+  color: #51308b;
+  font-size: 17px;
+}
+
+.no-ongoing-courses p {
+  margin: 0;
+  color: #777085;
+  font-size: 13px;
+}
